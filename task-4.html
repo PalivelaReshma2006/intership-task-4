@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reshma Portfolio</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header>
+      <h2>👋 Hi! I’m Reshma</h2>
+      <nav>
+        <button onclick="show('portfolio')">Portfolio</button>
+        <button onclick="show('todo')">To-Do</button>
+        <button onclick="show('products')">Products</button>
+      </nav>
+    </header>
+    <section id="portfolio" class="active">
+    <div class="box">
+      <h2>About Me</h2>
+      <p>Hi! I'm <b>Reshma</b>, a passionate web developer who loves building responsive and interactive websites.</p>
+      <p>I specialize in <b>HTML, CSS, and JavaScript</b> and enjoy creating clean UI and user-friendly applications.</p>
+      <p>I have worked on projects like portfolio websites, To-Do apps, and product listing pages.</p>
+      <p>My goal is to become a <b>Full-Stack Developer</b> and build scalable, real-world applications.</p>
+      <p><b>Skills:</b><br>✔ HTML <br>✔ CSS <br>✔ JavaScript <br>✔ Responsive Design</p>
+    </div>
+    <div class="box">
+      <h2>Projects</h2>
+      <div class="project-grid">
+          <div class="project-card">
+            <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085">
+            <h3>Portfolio Website</h3>
+            <p>Responsive personal portfolio.</p>
+          </div>
+          <div class="project-card">
+             <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c">
+              <h3>To-Do App</h3>
+              <p>Task manager with localStorage.</p>
+          </div>
+          <div class="project-card">
+              <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71">
+              <h3>Product Listing</h3>
+              <p>Filter, sort & search products.</p>
+          </div>
+       </div>
+    </div>
+    <div class="box">
+      <h2>Contact</h2>
+      <form onsubmit="sendMsg(event)">
+        <input type="text" placeholder="Name" required>
+        <input type="email" placeholder="Email" required>
+        <textarea placeholder="Message"></textarea>
+        <button>Send</button>
+      </form>
+    </div>
+    </section>
+    <section id="todo">
+    <div class="box">
+      <h2>📝 To-Do</h2>
+      <div class="task-input-container">
+        <input id="taskInput" placeholder="Enter task">
+        <button onclick="addTask()">Add</button>
+      </div>
+      <h4 id="count"></h4>
+      <ul id="taskList"></ul>
+    </div>
+    </section>
+    <section id="products">
+    <div class="box">
+      <h2>🛒 Products</h2>
+      <input placeholder="Search..." oninput="searchProducts(this.value)">
+      <select id="filter" onchange="filterProducts()">
+        <option value="all">All</option>
+        <option value="electronics">Electronics</option>
+        <option value="clothing">Clothing</option>
+      </select>
+      <select onchange="sortProducts(this.value)">
+        <option value="">Sort</option>
+        <option value="low">Low → High</option>
+        <option value="high">High → Low</option>
+      </select>
+      <div id="productBox"></div>
+    </div>
+    </section>
+    <script src="script.js"></script>
+  </body>
+</html>
